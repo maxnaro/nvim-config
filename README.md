@@ -83,6 +83,21 @@ Windows browser association for HTML files are required.
 file; `:DBMLExport path/to/diagram.svg` chooses a path. Existing files are
 protected unless you use `:DBMLExport!`. These commands render locally.
 
+## HTML preview
+
+[live-preview.nvim](https://github.com/brianhuster/live-preview.nvim) serves
+HTML and SVG from Neovim itself; no Node or external server is needed.
+`:LivePreview start` (or `Space cp` in an HTML or SVG buffer) opens the current
+file at `http://127.0.0.1:5500` and reloads the page as you edit, including
+unsaved changes. `:LivePreview close` (or `Space cP`) stops the server, and
+`:LivePreview pick` chooses a file with the Snacks picker.
+
+The server root is Neovim's working directory, so open Neovim at the project
+root to make root-relative asset paths such as `/css/site.css` resolve. For a
+file outside the working directory, `Space cp` serves the file's own directory
+instead; `:LivePreview start` does not. On WSL, the page opens in the Windows
+default browser through `rundll32.exe`, which needs Windows interop.
+
 ## Markdown formatting
 
 Markdown and MDX buffers run Prettier followed by `markdownlint-cli2 --fix`
